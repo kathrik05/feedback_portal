@@ -1,0 +1,602 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Pluralsight Design System (PSDS) — Official Core Tokens
+   Source: PSDS Web Components Figma + @pluralsight/ps-design-system-core
+   ========================================================================== */
+:root {
+  /* Typography */
+  --ps-type-font-family: 'DM Sans', 'PS TT Commons Roman', Arial, sans-serif;
+  --ps-type-font-family-code: 'DM Mono', 'Source Code Pro', monospace;
+
+  /* Brand & Palette Primitives */
+  --ps-blue-1: #d9f1ff;
+  --ps-blue-2: #b9e4fd;
+  --ps-blue-4: #58b9eb;
+  --ps-blue-5: #2ea0d6;
+  --ps-blue-6: #0084bd;
+  --ps-blue-7: #0074ab;
+  --ps-blue-8: #006395;
+  --ps-blue-9: #005685;
+
+  --ps-green-1: #d9fae5;
+  --ps-green-4: #57d08e;
+  --ps-green-6: #009e52;
+  --ps-green-7: #008f46;
+
+  --ps-yellow-1: #fffbcc;
+  --ps-yellow-4: #ffeb57;
+  --ps-yellow-6: #fad000;
+  --ps-yellow-8: #cc9e00;
+  --ps-orange-6: #f59127;
+
+  --ps-red-1: #ffd6d6;
+  --ps-red-4: #f86968;
+  --ps-red-5: #e94a3f;
+  --ps-red-6: #d21c09;
+  --ps-red-7: #c00f00;
+
+  --ps-pink-6: #e7558b;
+  --ps-purple-6: #8359df;
+  --ps-teal-6: #00baa5;
+
+  /* Official PSDS Code Syntax Colors */
+  --ps-code-white: #f2f2f2;
+  --ps-code-gray: #aaaaaa;
+  --ps-code-red: #f26d6d;
+  --ps-code-orange: #ff9466;
+  --ps-code-yellow: #ffca80;
+  --ps-code-green: #b8cc7a;
+  --ps-code-turquoise: #abd9c6;
+  --ps-code-blue: #8ac7e6;
+  --ps-code-purple: #e695bd;
+
+  --ps-gradient-skills: linear-gradient(90deg, #e80a89 0%, #f15b2a 100%);
+  --ps-gradient-flow: linear-gradient(90deg, #2968b2 0%, #27aae1 100%);
+
+  /* Utility Surfaces */
+  --ps-utility-10: rgba(138, 153, 168, 0.1);
+  --ps-utility-15: rgba(138, 153, 168, 0.15);
+  --ps-utility-20: rgba(138, 153, 168, 0.2);
+  --ps-utility-25: rgba(138, 153, 168, 0.25);
+  --ps-utility-30: rgba(138, 153, 168, 0.3);
+  --ps-utility-40: rgba(138, 153, 168, 0.4);
+
+  /* Spacing & Radii */
+  --ps-radius-sm: 2px;
+  --ps-radius-md: 3px;
+  --ps-motion-fast: 200ms;
+}
+
+/* PSDS Dark Theme (Signature Default) */
+[data-ps-theme="dark"] {
+  --ps-bg-1: #0d0f12;
+  --ps-bg-2: #181c20;
+  --ps-bg-3: #1e2429;
+  --ps-bg-elevated: #242b31;
+
+  --ps-text-high: rgba(255, 255, 255, 0.95);
+  --ps-text-low: rgba(255, 255, 255, 0.7);
+  --ps-text-muted: rgba(255, 255, 255, 0.5);
+
+  --ps-border-low: rgba(255, 255, 255, 0.15);
+  --ps-border-high: rgba(255, 255, 255, 0.3);
+
+  --ps-action-bg: #0074ab;
+  --ps-action-bg-hover: #006395;
+  --ps-action-text: #2ea0d6;
+  --ps-focus-ring: rgba(46, 160, 214, 0.45);
+
+  --ps-toggle-bg: rgba(138, 153, 168, 0.2);
+  --ps-toggle-active-bg: #ffffff;
+  --ps-toggle-active-text: #0d0f12;
+
+  --ps-badge-blue-bg: rgba(0, 132, 189, 0.22);
+  --ps-badge-blue-text: #8ed1f6;
+  --ps-badge-blue-border: rgba(46, 160, 214, 0.45);
+
+  --ps-badge-green-bg: rgba(0, 158, 82, 0.2);
+  --ps-badge-green-text: #57d08e;
+  --ps-badge-green-border: rgba(43, 185, 112, 0.45);
+
+  --ps-badge-yellow-bg: rgba(250, 208, 0, 0.16);
+  --ps-badge-yellow-text: #ffeb57;
+  --ps-badge-yellow-border: rgba(250, 208, 0, 0.4);
+
+  --ps-badge-orange-bg: rgba(245, 145, 39, 0.2);
+  --ps-badge-orange-text: #ffba61;
+  --ps-badge-orange-border: rgba(245, 145, 39, 0.48);
+
+  --ps-badge-red-bg: rgba(210, 28, 9, 0.22);
+  --ps-badge-red-text: #ff8a8a;
+  --ps-badge-red-border: rgba(233, 74, 63, 0.45);
+
+  --ps-badge-neutral-bg: rgba(138, 153, 168, 0.22);
+  --ps-badge-neutral-text: rgba(255, 255, 255, 0.85);
+  --ps-badge-neutral-border: rgba(255, 255, 255, 0.2);
+
+  --ps-shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --ps-shadow-dialog: 0 16px 40px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+/* PSDS Light Theme */
+[data-ps-theme="light"] {
+  --ps-bg-1: #f0f3f5;
+  --ps-bg-2: #f7f9fa;
+  --ps-bg-3: #ffffff;
+  --ps-bg-elevated: #ffffff;
+
+  --ps-text-high: rgba(0, 0, 0, 0.9);
+  --ps-text-low: rgba(0, 0, 0, 0.65);
+  --ps-text-muted: rgba(0, 0, 0, 0.48);
+
+  --ps-border-low: rgba(0, 0, 0, 0.15);
+  --ps-border-high: rgba(0, 0, 0, 0.3);
+
+  --ps-action-bg: #0074ab;
+  --ps-action-bg-hover: #006395;
+  --ps-action-text: #0074ab;
+  --ps-focus-ring: rgba(0, 116, 171, 0.3);
+
+  --ps-toggle-bg: rgba(138, 153, 168, 0.2);
+  --ps-toggle-active-bg: #181c20;
+  --ps-toggle-active-text: #ffffff;
+
+  --ps-badge-blue-bg: #d9f1ff;
+  --ps-badge-blue-text: #005685;
+  --ps-badge-blue-border: #8ed1f6;
+
+  --ps-badge-green-bg: #d9fae5;
+  --ps-badge-green-text: #00672e;
+  --ps-badge-green-border: #82e2ab;
+
+  --ps-badge-yellow-bg: #fffbcc;
+  --ps-badge-yellow-text: #946500;
+  --ps-badge-yellow-border: #e2b500;
+
+  --ps-badge-orange-bg: #ffecd1;
+  --ps-badge-orange-text: #b85500;
+  --ps-badge-orange-border: #ffa43e;
+
+  --ps-badge-red-bg: #ffd6d6;
+  --ps-badge-red-text: #ab0600;
+  --ps-badge-red-border: #ff8a8a;
+
+  --ps-badge-neutral-bg: rgba(138, 153, 168, 0.2);
+  --ps-badge-neutral-text: rgba(0, 0, 0, 0.78);
+  --ps-badge-neutral-border: rgba(0, 0, 0, 0.15);
+
+  --ps-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --ps-shadow-dialog: 0 14px 36px rgba(0, 0, 0, 0.22);
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--ps-type-font-family);
+    background-color: var(--ps-bg-1);
+    color: var(--ps-text-high);
+    transition: background-color 180ms ease, color 180ms ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--ps-type-font-family);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ps-text-high);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--ps-type-font-family-code);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* ==========================================================================
+   PSDS Reusable Component Primitives
+   ========================================================================== */
+.ps-surface {
+  background-color: var(--ps-bg-2);
+  border: 1px solid var(--ps-border-low);
+  border-radius: 3px;
+  box-shadow: var(--ps-shadow-card);
+}
+
+.ps-card {
+  background-color: var(--ps-bg-3);
+  border: 1px solid var(--ps-border-low);
+  border-radius: 3px;
+  transition: border-color var(--ps-motion-fast) ease, background-color var(--ps-motion-fast) ease, transform var(--ps-motion-fast) ease;
+}
+
+.ps-card-interactive:hover {
+  border-color: var(--ps-action-text);
+  background-color: var(--ps-bg-elevated);
+}
+
+.ps-input {
+  width: 100%;
+  background-color: var(--ps-bg-3);
+  color: var(--ps-text-high);
+  border: 1px solid var(--ps-border-high);
+  border-radius: 2px;
+  font-size: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ps-input::placeholder {
+  color: var(--ps-text-muted);
+}
+
+.ps-input:focus {
+  outline: none;
+  border-color: var(--ps-blue-5);
+  box-shadow: 0 0 0 3px var(--ps-focus-ring);
+}
+
+.ps-input-box {
+  width: 100%;
+  background-color: var(--ps-bg-3);
+  color: var(--ps-text-high);
+  border: 1px solid var(--ps-border-high);
+  border-radius: 3px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ps-input-box:focus-within {
+  border-color: var(--ps-blue-5);
+  box-shadow: 0 0 0 3px var(--ps-focus-ring);
+}
+
+.ps-input-box textarea::placeholder {
+  color: var(--ps-text-muted);
+}
+
+/* PSDS Buttons (40px large / 32px medium / 24px small, 3px radius, 600 DemiBold) */
+.ps-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--ps-action-bg);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.ps-btn-primary:hover:not(:disabled) {
+  background-color: var(--ps-action-bg-hover);
+}
+
+.ps-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ps-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--ps-utility-25);
+  color: var(--ps-text-high);
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.ps-btn-secondary:hover:not(:disabled) {
+  background-color: var(--ps-utility-30);
+}
+
+.ps-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ps-btn-stroke {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: transparent;
+  color: var(--ps-action-text);
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid var(--ps-action-text);
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.ps-btn-stroke:hover:not(:disabled) {
+  background-color: rgba(46, 160, 214, 0.14);
+}
+
+.ps-btn-stroke:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ps-btn-flat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: transparent;
+  color: var(--ps-text-low);
+  font-weight: 600;
+  border-radius: 3px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ps-btn-flat:hover:not(:disabled) {
+  background-color: var(--ps-utility-20);
+  color: var(--ps-text-high);
+}
+
+/* PSDS Badge (24px height, 2px radius, uppercase 11px DemiBold) */
+.ps-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ps-badge-blue {
+  background-color: var(--ps-badge-blue-bg);
+  color: var(--ps-badge-blue-text);
+  border-color: var(--ps-badge-blue-border);
+}
+
+.ps-badge-green {
+  background-color: var(--ps-badge-green-bg);
+  color: var(--ps-badge-green-text);
+  border-color: var(--ps-badge-green-border);
+}
+
+.ps-badge-yellow {
+  background-color: var(--ps-badge-yellow-bg);
+  color: var(--ps-badge-yellow-text);
+  border-color: var(--ps-badge-yellow-border);
+}
+
+.ps-badge-orange {
+  background-color: var(--ps-badge-orange-bg);
+  color: var(--ps-badge-orange-text);
+  border-color: var(--ps-badge-orange-border);
+}
+
+.ps-badge-red {
+  background-color: var(--ps-badge-red-bg);
+  color: var(--ps-badge-red-text);
+  border-color: var(--ps-badge-red-border);
+}
+
+.ps-badge-neutral {
+  background-color: var(--ps-badge-neutral-bg);
+  color: var(--ps-badge-neutral-text);
+  border-color: var(--ps-badge-neutral-border);
+}
+
+/* PSDS View Toggle (32px height pill switch) */
+.ps-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 2px;
+  border-radius: 999px;
+  background-color: var(--ps-toggle-bg);
+}
+
+.ps-view-toggle-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ps-text-low);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ps-view-toggle-opt:hover {
+  color: var(--ps-text-high);
+}
+
+.ps-view-toggle-opt[aria-selected="true"],
+.ps-view-toggle-opt[data-active="true"] {
+  background-color: var(--ps-toggle-active-bg);
+  color: var(--ps-toggle-active-text);
+}
+
+/* PSDS Horizontal Tabs (10235:29982) */
+.ps-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-bottom: 1px solid var(--ps-border-low);
+  overflow-x: auto;
+}
+
+.ps-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ps-text-low);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.ps-tab:hover {
+  color: var(--ps-text-high);
+}
+
+.ps-tab[aria-selected="true"] {
+  color: var(--ps-text-high);
+}
+
+.ps-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--ps-blue-5);
+}
+
+/* PSDS Action Menu (10241:3) */
+.ps-menu {
+  min-width: 176px;
+  background-color: var(--ps-bg-elevated);
+  border: 1px solid var(--ps-border-high);
+  border-radius: 3px;
+  padding: 4px 0;
+  box-shadow: var(--ps-shadow-dialog);
+}
+
+.ps-menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ps-text-high);
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.ps-menu-item:hover {
+  background-color: var(--ps-utility-20);
+}
+
+.ps-menu-item-danger {
+  color: var(--ps-red-4);
+}
+
+[data-ps-theme="light"] .ps-menu-item-danger {
+  color: var(--ps-red-6);
+}
+
+.ps-menu-item-danger:hover {
+  background-color: var(--ps-badge-red-bg);
+}
+
+.ps-divider {
+  border-color: var(--ps-border-low);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ps-utility-30);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ps-utility-40);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes psHighlightPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 160, 214, 0.72);
+    border-color: var(--ps-blue-5);
+  }
+  30% {
+    box-shadow: 0 0 0 4px rgba(46, 160, 214, 0.45);
+    border-color: var(--ps-blue-5);
+  }
+  70% {
+    box-shadow: 0 0 0 3px rgba(46, 160, 214, 0.28);
+    border-color: var(--ps-blue-5);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 160, 214, 0);
+  }
+}
+
+.ps-highlight-ring {
+  animation: psHighlightPulse 2.2s ease-out;
+  border-color: var(--ps-blue-5) !important;
+  background-color: var(--ps-badge-blue-bg) !important;
+}
+
+/* Height-aware 100dvh viewport lock: only locks outer scroll when desktop width AND enough height exist */
+.ps-app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.ps-app-main {
+  display: flex;
+  flex: 1 1 0%;
+  min-height: 0;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) and (min-height: 600px) {
+  .ps-app-shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .ps-app-main {
+    overflow: hidden;
+  }
+}

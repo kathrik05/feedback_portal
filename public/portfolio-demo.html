@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aarav Sharma — Responsive Portfolio (FE-103)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.5;
+      }
+      header {
+        background: #0f172a;
+        color: #fff;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        font-size: 13px;
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        font-size: 13px;
+      }
+      nav a {
+        color: #cbd5e1;
+        text-decoration: none;
+      }
+      nav a:hover {
+        color: #fff;
+      }
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 28px 20px 48px;
+      }
+      .hero {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #0074ab;
+      }
+      .hero h1 {
+        margin-top: 8px;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      .hero p {
+        margin-top: 10px;
+        color: #475569;
+        font-size: 14px;
+      }
+      .cta-row {
+        margin-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .btn-primary {
+        background: #0074ab;
+        color: #fff;
+        border: none;
+        padding: 9px 16px;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      /* Subtle low-contrast secondary button (matches audit PDF example) */
+      .btn-secondary {
+        background: #e2e8f0;
+        color: #64748b;
+        border: 1px solid #cbd5e1;
+        padding: 9px 16px;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .hero-card {
+        background: linear-gradient(135deg, #0074ab 0%, #2ea0d6 100%);
+        color: #fff;
+        border-radius: 6px;
+        padding: 24px;
+        text-align: center;
+      }
+      .hero-card strong {
+        display: block;
+        font-size: 14px;
+        letter-spacing: 0.05em;
+      }
+      .hero-card span {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+        opacity: 0.9;
+      }
+      section.block {
+        margin-top: 28px;
+      }
+      section.block h2 {
+        font-size: 18px;
+        margin-bottom: 14px;
+      }
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .project-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .thumb {
+        height: 92px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+      }
+      .card-body {
+        padding: 14px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .card-body h3 {
+        font-size: 15px;
+      }
+      .card-body p {
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: #475569;
+      }
+      .card-link {
+        margin-top: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #0074ab;
+        text-decoration: none;
+      }
+      .contact-box {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .contact-box input,
+      .contact-box textarea {
+        width: 100%;
+        padding: 9px 11px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        font: inherit;
+        font-size: 13px;
+      }
+      .contact-box .full {
+        grid-column: 1 / -1;
+      }
+      footer {
+        margin-top: 32px;
+        text-align: center;
+        font-size: 12px;
+        color: #64748b;
+      }
+      @media (max-width: 780px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .projects {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 520px) {
+        nav {
+          gap: 10px;
+          font-size: 12px;
+        }
+        .projects,
+        .contact-box {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="brand">AARAV.DEV</span>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about" class="hero">
+        <div>
+          <span class="eyebrow">Kalvium FE-103 · Deployed Preview v1</span>
+          <h1>Hi, I build accessible web apps.</h1>
+          <p>
+            Full-stack engineering student focused on React, TypeScript, and
+            responsive design systems with clean semantic HTML.
+          </p>
+          <div class="cta-row">
+            <a href="#projects" class="btn-primary">View Projects</a>
+            <a href="#contact" class="btn-secondary">Download CV</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <strong>LIGHTHOUSE SUMMARY</strong>
+          <span>Performance 94 · Accessibility 82 · Best Practices 96</span>
+        </div>
+      </section>
+
+      <section id="projects" class="block">
+        <h2>Featured Projects</h2>
+        <div class="projects">
+          <article class="project-card">
+            <div class="thumb" style="background: #0084bd">KANBAN UI</div>
+            <div class="card-body">
+              <div>
+                <h3>Campus Task Board</h3>
+                <p>React + Tailwind drag-and-drop sprint tracker for squads.</p>
+              </div>
+              <a href="#projects" class="card-link">View Live →</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="thumb" style="background: #f59127">EXPRESS JWT</div>
+            <div class="card-body">
+              <div>
+                <h3>API Auth Gateway</h3>
+                <p>JWT middleware with clean 401/403 status handling and tests.</p>
+              </div>
+              <a href="#projects" class="card-link">View Live →</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="thumb" style="background: #8359df">ER STUDIO</div>
+            <div class="card-body">
+              <div>
+                <h3>SQL Schema Studio</h3>
+                <p>Interactive 3NF schema diagrammer with index hints.</p>
+              </div>
+              <a href="#projects" class="card-link">View Live →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="block">
+        <h2>Contact</h2>
+        <form class="contact-box" onsubmit="event.preventDefault()">
+          <input type="text" placeholder="Your Name" aria-label="Your Name" />
+          <input type="email" placeholder="you@example.com" aria-label="Email" />
+          <textarea rows="3" class="full" placeholder="Message..." aria-label="Message"></textarea>
+          <div class="full">
+            <button type="submit" class="btn-primary">Send Message</button>
+          </div>
+        </form>
+      </section>
+
+      <footer>Aarav Sharma · Kalvium Squad 62 · Portfolio Live Preview v1</footer>
+    </main>
+  </body>
+</html>
