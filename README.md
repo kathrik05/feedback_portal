@@ -1,32 +1,41 @@
-# React + TypeScript + Vite
+# Kalvium
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A student and mentor assignment workspace for managing classes, submissions, and inline deliverable reviews.
 
-Currently, two official plugins are available:
+**Live Demo:** [https://feedbackportal-taupe.vercel.app](https://feedbackportal-taupe.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Classes & Enrollment:** Mentors create classes with shareable join codes and invite links; students join using either a code or invite link.
+- **Assignments & Briefs:** Multi-step assignment builder with instructions, reference attachments, task descriptions, expected deliverable formats, due dates, and evaluation criteria.
+- **Multi-Format Submissions:** Students submit PDFs, images (`.jpg`, `.png`, `.webp`), videos, code snippets, GitHub repositories, or live links with automatic version history on re-uploads.
+- **Inline Review Viewers:**
+  - **PDF & Image Snipping:** Drag-to-snip region annotations with cropped previews, zoom controls, and side-by-side version comparison.
+  - **Code Review:** Syntax-highlighted viewer with `Select Lines` batch selection, optional suggested fixes, and version diffs.
+  - **GitHub Explorer:** Browse public repository folders and files inline with file filtering and line-level review pinning.
+  - **Live Link Review:** Desktop, tablet, and mobile viewport preview with screenshot capture/paste and region pinning.
+- **Revisions & Collaboration:** `Must Fix`, `Should Fix`, and `Optional` revision priorities, reusable quick snippets, `@mention` chat threads, notifications, deadlines calendar, and Light/Dark mode.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS
+- **PDF Rendering & Icons:** `pdfjs-dist`, `lucide-react`
+- **Linting:** Oxlint
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Running Locally
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Other scripts:
+
+```bash
+npm run lint   # Run Oxlint
+npm run build  # Type-check and build for production
+```
+
+## Deployment
+
+Connected to Vercel and hosted live at [https://feedbackportal-taupe.vercel.app](https://feedbackportal-taupe.vercel.app).
